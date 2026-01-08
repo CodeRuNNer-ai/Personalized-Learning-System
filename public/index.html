@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LearnHub - Learn Smarter, Achieve More</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/1048/1048943.png" alt="Logo" />
+      <h2>LearnHub</h2>
+    </div>
+    <nav>
+      <a href="/login" id="nav-courses">Courses</a>
+      <a href="/login" id="nav-learning">My Learning</a>
+      <a href="/#" id="nav-about">About</a>
+      <a href="/login" class="login" id="login-btn">Login</a>
+       <a href="/signup" class="signup" id="login-btn">signup</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <div id="full-main">
+      <section class="hero" id="hero-section">
+  <div class="hero-text">
+    <button class="tagline">Transform Your Learning Journey</button>
+    <h1>Learn Smarter, <span>Achieve More</span></h1>
+    <p>Join thousands of students from grades 1–12 in mastering core subjects through interactive lessons.</p>
+    <div class="buttons">
+      <button class="primary explore-courses-btn">Explore Courses →</button>
+      <button class="secondary">Learn More</button>
+    </div>
+    <div class="students-card">
+      <p><strong>1000+ Students</strong><br>Enrolled This Month</p>
+    </div>
+  </div>
+
+  <!-- ✅ Hero Image Section -->
+  <div class="hero-image">
+    <img src="ChatGPT Image Oct 19, 2025, 08_17_39 AM.png" alt="Students learning illustration">
+  </div>
+</section>
+      <div class="container" id="grade-cards-main">
+        <div class="card">
+          <div class="card-icon purple">🎓</div>
+          <h3>Grade 1-3</h3>
+          <p>Primary</p>
+          <button class="choose-grade-btn " onclick="press()" data-grade="1-3">Explore Courses →</button>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">🎓</div>
+          <h3>Grade 4-6</h3>
+          <p>Elementary</p>
+          <button class="choose-grade-btn" onclick="press()" data-grade="4-6">Explore Courses →</button>
+        </div>
+        <div class="card">
+          <div class="card-icon orange">🎓</div>
+          <h3>Grade 7-9</h3>
+          <p>Middle School</p>
+          <button class="choose-grade-btn" data-grade="7-9" onclick="press()">Explore Courses →</button>
+        </div>
+        <div class="card">
+          <div class="card-icon violet">🎓</div>
+          <h3>Grade 10-12</h3>
+          <p>High School</p>
+          <button class="choose-grade-btn" data-grade="10-12" onclick="press()">Explore Courses →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grade Selection Page -->
+    <section id="grade-selection-page" style="display:none;">
+      <button id="back-to-full-main" class="back-button">← Back</button>
+      <div class="container">
+        <div class="grade">
+          <h1>Choose Your <span>Grade Level</span></h1>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="card">
+          <div class="card-icon purple">🎓</div>
+          <h3>Grade 1-3</h3>
+          <button class="select-grade" data-grade="1-3">Select →</button>
+        </div>
+        <div class="card">
+          <div class="card-icon blue">🎓</div>
+          <h3>Grade 4-6</h3>
+          <button class="select-grade" data-grade="4-6">Select →</button>
+        </div>
+        <div class="card">
+          <div class="card-icon orange">🎓</div>
+          <h3>Grade 7-9</h3>
+          <button class="select-grade" data-grade="7-9">Select →</button>
+        </div>
+        <div class="card">
+          <div class="card-icon violet">🎓</div>
+          <h3>Grade 10-12</h3>
+          <button class="select-grade" data-grade="10-12">Select →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub Assistant</title>
+  <link rel="stylesheet" href="chatbot.css" />
+</head>
+<body>
+  <!-- 💬 Chatbot -->
+  <div class="chatbot">
+    <button class="chatbot-toggler">💬</button>
+
+    <div class="chatbot-window">
+      <div class="chatbot-header">
+        <h3>LearnHub Assistant</h3>
+      </div>
+
+      <div class="chatbot-body" id="chat-body">
+        <div class="bot-message">👋 Hi! I’m your LearnHub assistant. How can I help?</div>
+      </div>
+
+      <div class="chatbot-input">
+        <input type="text" id="user-input" placeholder="Type your question..." />
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📜 JavaScript -->
+  <script>
+    const chatToggler = document.querySelector('.chatbot-toggler');
+    const chatWindow = document.querySelector('.chatbot-window');
+    const sendBtn = document.querySelector('#send-btn');
+    const chatBody = document.querySelector('#chat-body');
+    const userInput = document.querySelector('#user-input');
+
+    // 💬 Toggle chatbot open/close
+    chatToggler.addEventListener('click', () => {
+      if (chatWindow.style.display === 'flex') {
+        chatWindow.style.display = 'none';
+      } else {
+        chatWindow.style.display = 'flex';
+      }
+    });
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', e => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    function sendMessage() {
+      const message = userInput.value.trim();
+      if (!message) return;
+
+      const userMsg = document.createElement('div');
+      userMsg.classList.add('user-message');
+      userMsg.textContent = message;
+      chatBody.appendChild(userMsg);
+
+      userInput.value = '';
+
+      const botMsg = document.createElement('div');
+      botMsg.classList.add('bot-message');
+      botMsg.textContent = getBotResponse(message);
+      chatBody.appendChild(botMsg);
+
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      const msg = input.toLowerCase();
+
+      if (msg.includes('course')) return "You can explore courses under each subject card on the main page.";
+      if (msg.includes('login')) return "Click on the Login button in the navbar to access your account.";
+      if (msg.includes('signup')) return "Use the Sign Up button to create a new LearnHub account!";
+      if (msg.includes('help')) return "I can help you with course info, login issues, or navigation!";
+
+      return "I'm here to assist you with LearnHub-related questions 😊";
+    }
+  </script>
+
+</body>
+ <script >
+    function press(){
+      alert("Please login or signup to continue");
+    }
+  </script>
+</html>
